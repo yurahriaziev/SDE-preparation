@@ -1,0 +1,13 @@
+from pydantic import BaseModel, field_validator
+
+class Todo(BaseModel):
+    id: int
+    title: str
+    completed: bool = False
+
+    @field_validator('title')
+    @classmethod
+    def title_not_empty(cls, value):
+        if not value.strip():
+            raise ValueError("Title must not be empty!")
+        return value

@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException
-from models import Todo
+from schemas import Todo
 import asyncio
 
 app = FastAPI()
