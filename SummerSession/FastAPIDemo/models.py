@@ -1,13 +1,9 @@
-from pydantic import BaseModel, field_validator
+from sqlalchemy import Column, Integer, String, Boolean
+from database import Base
 
-class Todo(BaseModel):
-    id: int
-    title: str
-    completed: bool = False
+class Todo(Base):
+    __tablename__ = 'todos'
 
-    @field_validator('title')
-    @classmethod
-    def title_not_empty(cls, value):
-        if not value.strip():
-            raise ValueError("Title must not be empty!")
-        return value
+    id = Column(Integer, primary_key=True, index=True)
+    title = Column(String, nullable=False)
+    completed = Column(Boolean, default=False)

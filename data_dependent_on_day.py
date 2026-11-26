@@ -22,5 +22,5 @@ def test(n):
 
 
 n = 10**10
-# print(data_on_day(n))
-print(test(n))
+print(data_on_day(n))
+# print(test(n))

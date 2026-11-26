@@ -363,5 +363,5 @@ def start_term():
     tree.find_k_nbors(target, 1, res)
     print(res)
 
-start_term()
+# start_term()
 start_visual()

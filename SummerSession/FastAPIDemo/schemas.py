@@ -1,6 +1,6 @@
 from pydantic import BaseModel, field_validator
 
-class Todo(BaseModel):
+class TodoBase(BaseModel):
     id: int
     title: str
     completed: bool = False
@@ -11,3 +11,12 @@ class Todo(BaseModel):
         if not value.strip():
             raise ValueError("Title must not be empty!")
         return value
+
+class TodoCreate(TodoBase):
+    pass
+
+class TodoRead(TodoBase):
+    id: int
+
+    class Config:
+        orm_mode = True
